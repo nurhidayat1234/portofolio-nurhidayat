@@ -740,10 +740,10 @@
   }
 
   /* ---------- Orangnya yang bergerak: deformasi mesh WebGL ---------- */
-  /* Pose lipat tangan di dada: kepala miring dan mengangguk percaya diri,
-     mata berkedip, bahu dan dada bernapas, badan bergoyang halus, dan
-     jari yang menggenggam lengan mengetuk pelan. Kepala bergerak kaku
-     (rotasi + geser di poros leher) sehingga wajah utuh, tidak terdistorsi. */
+  /* Pose lipat tangan di dada, tenang dan profesional: hanya senyum yang
+     melebar halus berkala (sudut mulut + pipi terangkat tipis), mata
+     berkedip natural, dan napas sangat halus. Kepala, badan, dan tangan
+     diam supaya wajah utuh dan tidak terdistorsi. */
   if (!reduced) {
     var PERSON_VERT = [
       'attribute vec2 aPos;',
@@ -758,6 +758,7 @@
       'uniform float uHeadPitch;',
       'uniform float uTapL;',
       'uniform float uTapR;',
+      'uniform float uSmile;',
       'void main() {',
       '  vUv = aPos * 0.5 + 0.5;',
       /* p: koordinat gambar, (0,0) kiri-atas, (1,1) kanan-bawah */
@@ -790,7 +791,18 @@
       '  vec2 tdL = (p - vec2(0.756, 0.778)) / vec2(0.052, 0.040);',
       '  float wThumbR = exp(-dot(tdR, tdR));',
       '  float wThumbL = exp(-dot(tdL, tdL));',
-      '  vec2 disp = headDisp * wHead',
+      /* senyum: sudut mulut melebar dan terangkat sangat halus, pipi ikut
+         terangkat tipis. Falloff gaussian lebar supaya wajah tidak terdistorsi. */
+      '  vec2 mL = (p - vec2(0.378, 0.408)) / vec2(0.050, 0.035);',
+      '  vec2 mR = (p - vec2(0.486, 0.398)) / vec2(0.050, 0.035);',
+      '  vec2 cL = (p - vec2(0.345, 0.362)) / vec2(0.064, 0.050);',
+      '  vec2 cR = (p - vec2(0.515, 0.352)) / vec2(0.064, 0.050);',
+      '  vec2 smileDisp = uSmile * (',
+      '      vec2(-0.0048, -0.0032) * exp(-dot(mL, mL))',
+      '    + vec2( 0.0048, -0.0032) * exp(-dot(mR, mR))',
+      '    + vec2(-0.0012, -0.0026) * exp(-dot(cL, cL))',
+      '    + vec2( 0.0012, -0.0026) * exp(-dot(cR, cR)));',
+      '  vec2 disp = headDisp * wHead + smileDisp',
       '            + torsoDisp * (1.0 - wHead) * (1.0 - 0.80 * wHand)',
       '            + handDisp * wHand',
       '            + vec2(0.18, 1.0) * (uTapR * wThumbR + uTapL * wThumbL);',
@@ -861,7 +873,7 @@
       gl.useProgram(prog);
 
       /* mesh grid rapat supaya deformasi mulus */
-      var COLS = 48, ROWS = 60, verts = [], idx = [], r, col;
+      var COLS = 96, ROWS = 120, verts = [], idx = [], r, col;
       for (r = 0; r <= ROWS; r++) {
         for (col = 0; col <= COLS; col++) {
           verts.push(col / COLS * 2 - 1, 1 - r / ROWS * 2);
@@ -907,7 +919,7 @@
       if (gl.getError() !== gl.NO_ERROR) return null;
 
       var uni = {};
-      ['uBreath', 'uSway', 'uTilt', 'uHeadDx', 'uHeadDy', 'uHandDx', 'uHandDy', 'uEdgeFade', 'uHeadPitch', 'uBlink', 'uTapL', 'uTapR']
+      ['uBreath', 'uSway', 'uTilt', 'uHeadDx', 'uHeadDy', 'uHandDx', 'uHandDy', 'uEdgeFade', 'uHeadPitch', 'uBlink', 'uTapL', 'uTapR', 'uSmile']
         .forEach(function (name) { uni[name] = gl.getUniformLocation(prog, name); });
 
       tiltEl.appendChild(canvas);
@@ -957,51 +969,28 @@
           state.lookX += (state.lookTX - state.lookX) * 0.07;
           state.lookY += (state.lookTY - state.lookY) * 0.07;
           var tt = t + state.phase, a = inst.amp;
-          /* Koreografi pose lipat tangan, siklus 6,4 detik: tegak percaya
-             diri, dua anggukan mantap di tengah siklus, jari mengetuk
-             lengan dalam dua gelombang, lalu kembali tenang. */
-          var cyc = tt % 6.4;
-          /* dua anggukan percaya diri (puncak di 2,55 dan 3,15 detik) */
-          var nod = 0;
-          [2.3, 2.9].forEach(function (nt) {
-            var nd = cyc - nt;
-            if (nd > 0 && nd < 0.5) nod = Math.max(nod, Math.sin(Math.PI * nd / 0.5));
-          });
-          /* kepala sedikit terangkat sebelum anggukan, seperti menyapa */
-          var lift = smoothstepJs(1.7, 2.25, cyc) * (1 - smoothstepJs(3.5, 4.1, cyc));
-          /* kedipan berkala + kedipan sesudah anggukan */
-          var bc = tt % 3.4, blink = 0;
-          if (bc < 0.26) blink = Math.pow(Math.sin(Math.PI * bc / 0.26), 1.2);
-          [3.55].forEach(function (bt) {
-            var bd = cyc - bt;
-            if (bd > 0 && bd < 0.26) blink = Math.max(blink, Math.pow(Math.sin(Math.PI * bd / 0.26), 1.2));
-          });
-          /* jari mengetuk lengan bergantian, dua gelombang per siklus */
-          var tapEnv = smoothstepJs(0.7, 1.0, cyc) * (1 - smoothstepJs(1.9, 2.2, cyc))
-            + smoothstepJs(4.3, 4.6, cyc) * (1 - smoothstepJs(5.5, 5.8, cyc));
-          var tapR = tapEnv * Math.pow(Math.max(Math.sin(tt * 10.5), 0), 2.5) * 0.0075;
-          var tapL = tapEnv * Math.pow(Math.max(Math.sin(tt * 10.5 + 2.8), 0), 2.5) * 0.0075;
+          /* Koreografi tenang: hanya senyum yang melebar halus berkala,
+             kedip natural, dan napas sangat halus. Kepala, badan, dan
+             tangan diam — tanpa anggukan, miring, goyang, atau ketukan. */
+          var cyc = tt % 6.8;
+          /* senyum melebar perlahan, ditahan sebentar, lalu kembali wajar */
+          var smileEnv = smoothstepJs(0.9, 2.5, cyc) * (1 - smoothstepJs(4.1, 5.7, cyc));
+          /* kedipan natural berkala */
+          var bc = tt % 3.9, blink = 0;
+          if (bc < 0.25) blink = Math.pow(Math.sin(Math.PI * bc / 0.25), 1.2);
           var prm = {
-            breath: Math.sin(tt * 1.496) * a,               /* napas ~4,2 dtk */
-            sway: Math.sin(tt * 0.861) * a,                 /* goyang ~7,3 dtk */
-            tilt: (0.040 * Math.sin(tt * 0.55 + 0.4)
-              + 0.020 * Math.sin(tt * 0.861 - 0.3)
-              + 0.018 * lift
-              + state.lookX * 0.028) * a,                   /* miring kepala jelas */
-            headDx: (0.0080 * Math.sin(tt * 0.861 - 0.4)
-              + state.lookX * 0.0050) * a,
-            headDy: (-0.0100 * lift + 0.0160 * nod
-              + 0.0045 * Math.sin(tt * 1.496 - 0.5)
-              + state.lookY * 0.0045) * a,                  /* anggukan mantap */
-            pitch: (-0.55 * lift + 0.85 * nod
-              + state.lookY * 0.35) * a,
-            blink: blink * a,
-            handDx: (0.0060 * Math.sin(tt * 0.861 - 0.9)
-              + state.lookX * 0.0035) * a,
-            handDy: (-0.0110 * Math.sin(tt * 1.496 - 0.65)
-              + 0.0028 * Math.sin(tt * 10.5) * tapEnv) * a, /* lengan ikut napas & ketukan */
-            tapL: tapL * a,
-            tapR: tapR * a
+            breath: Math.sin(tt * 1.142) * 0.20 * a,        /* napas ~5,5 dtk, sangat halus */
+            sway: 0,
+            tilt: 0,
+            headDx: 0,
+            headDy: 0,
+            pitch: 0,
+            blink: blink,                                    /* kedip tetap penuh & natural */
+            smile: smileEnv * (0.35 + 0.65 * a),
+            handDx: 0,
+            handDy: -0.0022 * Math.sin(tt * 1.142 - 0.65) * a, /* lengan mengikuti napas tipis */
+            tapL: 0,
+            tapR: 0
           };
           gl.uniform1f(uni.uBreath, prm.breath);
           gl.uniform1f(uni.uSway, prm.sway);
@@ -1014,6 +1003,7 @@
           gl.uniform1f(uni.uBlink, prm.blink);
           gl.uniform1f(uni.uTapL, prm.tapL);
           gl.uniform1f(uni.uTapR, prm.tapR);
+          gl.uniform1f(uni.uSmile, prm.smile);
           var fade = document.body.classList.contains('light') ? 0 : 1;
           if (fade !== inst.lastFade) { inst.lastFade = fade; gl.uniform1f(uni.uEdgeFade, fade); }
           gl.clearColor(0, 0, 0, 0);
