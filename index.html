@@ -1,0 +1,1047 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Portofolio Nurhidayat, S.Kom., M.Kom. — Dosen Informatika Universitas Metamedia, Padang. Jaringan komputer, cloud computing, IoT, big data, dan pengembangan sistem informasi berbasis web." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0f1e'/%3E%3Ctext x='32' y='44' font-family='Arial,sans-serif' font-size='34' font-weight='800' fill='%23ffffff' text-anchor='middle'%3EN%3C/text%3E%3Ccircle cx='48' cy='16' r='5' fill='%23f59e0b'/%3E%3C/svg%3E" />
+<title>Portofolio — Nurhidayat, S.Kom., M.Kom.</title>
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --ink:#0a0f1e; --ink-2:#101830; --ink-3:#182242;
+    --paper:#f6f7fb; --paper-2:#eceef6; --card:#ffffff;
+    --text-dark:#141a2e; --muted-dark:#4c5570;
+    --text-light:#f2f4fc; --muted-light:#a7b0cc;
+    --accent:#5b5ff0; --accent-2:#8b8ff7; --teal:#14b8a6; --amber:#f59e0b;
+    --line-dark:rgba(20,26,46,.12); --line-light:rgba(242,244,252,.14);
+    --radius:20px;
+    --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:auto}
+  html.lenis,html.lenis body{height:auto}
+  .lenis.lenis-smooth{scroll-behavior:auto!important}
+  body{
+    margin:0;font-family:var(--font);background:var(--ink);color:var(--text-dark);
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  ::selection{background:var(--accent);color:#fff}
+  a{color:inherit}
+  button{font-family:inherit;cursor:pointer}
+  :focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+  /* ---------- progress + nav ---------- */
+  #progress{position:fixed;inset:0 auto auto 0;height:3px;width:100%;z-index:80;
+    background:linear-gradient(90deg,var(--accent),var(--teal),var(--amber));
+    transform-origin:0 50%;transform:scaleX(0)}
+  .topbar{position:fixed;inset:0 0 auto 0;z-index:70;display:flex;align-items:center;gap:1rem;
+    padding:.8rem clamp(1rem,4vw,2.5rem);transition:background .35s ease,box-shadow .35s ease,backdrop-filter .35s ease}
+  .topbar.scrolled{background:rgba(10,15,30,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line-light)}
+  .brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--text-light);min-height:40px}
+  .brand-mark{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,var(--accent),#3730a3);
+    display:grid;place-items:center;font-weight:800;font-size:1.05rem;color:#fff;position:relative;flex:none}
+  .brand-mark::after{content:"";position:absolute;top:5px;right:5px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+  .brand-name{font-weight:800;letter-spacing:-.01em;line-height:1.05}
+  .brand-name small{display:block;font-family:var(--mono);font-weight:500;font-size:.62rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted-light)}
+  .topnav{margin-left:auto;display:flex;align-items:center;gap:.25rem}
+  .topnav a{color:var(--muted-light);text-decoration:none;font-size:.86rem;font-weight:600;
+    padding:.55rem .8rem;border-radius:999px;min-height:40px;display:inline-flex;align-items:center;transition:color .2s,background .2s}
+  .topnav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+  .topnav a.cta{background:#fff;color:var(--ink);margin-left:.5rem}
+  .topnav a.cta:hover{background:var(--amber);color:var(--ink)}
+
+  /* slide dots */
+  .dots{position:fixed;right:1.1rem;top:50%;transform:translateY(-50%);z-index:70;
+    display:flex;flex-direction:column;gap:.35rem}
+  .dots button{width:36px;height:36px;border:0;background:transparent;display:grid;place-items:center;padding:0}
+  .dots button span{width:8px;height:8px;border-radius:999px;background:rgba(140,150,185,.55);transition:all .3s ease;display:block}
+  .dots button:hover span{background:#fff}
+  .dots button.active span{height:26px;background:var(--amber)}
+  .dots.on-light button span{background:rgba(20,26,46,.28)}
+  .dots.on-light button:hover span{background:var(--ink)}
+  .dots.on-light button.active span{background:var(--accent)}
+
+  /* ---------- slides ---------- */
+  .slide{position:relative;padding:clamp(5.5rem,11vh,8rem) clamp(1.15rem,5vw,4rem) clamp(4rem,9vh,6.5rem)}
+  .slide-inner{max-width:1180px;margin:0 auto;position:relative;z-index:2}
+  .slide.light{background:var(--paper);color:var(--text-dark)}
+  .slide.dark{background:var(--ink);color:var(--text-light)}
+  .slide-num{font-family:var(--mono);font-size:.78rem;font-weight:600;letter-spacing:.22em;
+    display:flex;align-items:center;gap:.9rem;text-transform:uppercase}
+  .slide-num::after{content:"";height:1px;flex:0 0 64px;background:currentColor;opacity:.35}
+  .light .slide-num{color:var(--accent)}
+  .dark .slide-num{color:var(--amber)}
+  h2.slide-title{font-size:clamp(2.1rem,5.2vw,3.6rem);line-height:1.04;letter-spacing:-.025em;
+    font-weight:800;margin:.7rem 0 0}
+  .slide-lead{font-size:clamp(1rem,1.6vw,1.13rem);line-height:1.7;max-width:44rem;margin:1.1rem 0 0}
+  .light .slide-lead{color:var(--muted-dark)}
+  .dark .slide-lead{color:var(--muted-light)}
+
+  /* ---------- hero ---------- */
+  .hero{min-height:100svh;display:flex;align-items:center;background:var(--ink);color:var(--text-light);
+    padding-top:7rem;overflow:hidden}
+  #vanta{position:absolute;inset:0;z-index:0;opacity:.9}
+  .hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    background:radial-gradient(60rem 34rem at 18% 8%,rgba(91,95,240,.28),transparent 60%),
+               radial-gradient(46rem 30rem at 88% 92%,rgba(20,184,166,.16),transparent 60%),
+               linear-gradient(180deg,rgba(10,15,30,.25),rgba(10,15,30,.55) 78%,var(--ink))}
+  .hero .slide-inner{width:100%}
+  .hero-kicker{font-family:var(--mono);font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--amber);
+    display:flex;align-items:center;gap:.9rem}
+  .hero-kicker::before{content:"";width:44px;height:1px;background:var(--amber)}
+  h1.hero-title{font-size:clamp(3.4rem,11.5vw,9.5rem);line-height:.94;letter-spacing:-.035em;font-weight:800;
+    margin:1.1rem 0 0;text-transform:uppercase}
+  h1.hero-title .outline{color:transparent;-webkit-text-stroke:2px rgba(242,244,252,.85)}
+  .hero-name{font-size:clamp(1.5rem,3.6vw,2.5rem);font-weight:800;letter-spacing:-.02em;margin:1.6rem 0 0}
+  .hero-name .deg{color:var(--accent-2)}
+  .hero-role{font-size:clamp(1rem,2vw,1.2rem);color:var(--muted-light);line-height:1.65;max-width:40rem;margin:.7rem 0 0}
+  .hero-role strong{color:var(--text-light);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;font-weight:700;font-size:.98rem;
+    padding:.95rem 1.7rem;border-radius:999px;min-height:52px;border:1px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease,border-color .2s ease}
+  .btn-primary{background:#fff;color:var(--ink)}
+  .btn-primary:hover{background:var(--amber);transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:var(--text-light);border-color:var(--line-light)}
+  .btn-ghost:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+  .btn .arrow{transition:transform .25s ease}
+  .btn:hover .arrow{transform:translateY(3px)}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:2.6rem}
+  .chip{font-family:var(--mono);font-size:.74rem;font-weight:500;letter-spacing:.04em;
+    padding:.5rem .85rem;border-radius:999px;border:1px solid var(--line-light);color:var(--muted-light);
+    background:rgba(255,255,255,.04)}
+  .chip b{color:var(--text-light);font-weight:600}
+  .scroll-hint{position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:2;
+    font-family:var(--mono);font-size:.68rem;letter-spacing:.28em;text-transform:uppercase;color:var(--muted-light);
+    display:flex;flex-direction:column;align-items:center;gap:.5rem}
+  .scroll-hint::after{content:"";width:1px;height:38px;background:linear-gradient(180deg,var(--amber),transparent);
+    animation:drip 1.8s ease-in-out infinite}
+  @keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.3);transform-origin:top}}
+
+  /* marquee */
+  .marquee{background:var(--accent);color:#fff;overflow:hidden;padding:.85rem 0;position:relative;z-index:3}
+  .marquee-track{display:flex;gap:2.6rem;width:max-content;animation:marquee 30s linear infinite;
+    font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;white-space:nowrap}
+  .marquee-track span{display:flex;align-items:center;gap:2.6rem}
+  .marquee-track i{font-style:normal;color:var(--amber)}
+  @keyframes marquee{to{transform:translateX(-50%)}}
+
+  /* ---------- about ---------- */
+  .about-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(1.6rem,4vw,3.5rem);
+    margin-top:2.8rem;align-items:start}
+  .id-card{background:linear-gradient(160deg,var(--ink-2),var(--ink) 70%);color:var(--text-light);
+    border-radius:26px;padding:2rem;position:relative;overflow:hidden;box-shadow:0 30px 60px -28px rgba(10,15,30,.55)}
+  .id-card::before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;
+    background:radial-gradient(circle,rgba(91,95,240,.5),transparent 65%);top:-150px;right:-110px}
+  .id-card::after{content:"N";position:absolute;right:-.5rem;bottom:-4.2rem;font-size:15rem;font-weight:800;
+    line-height:1;color:transparent;-webkit-text-stroke:1.5px rgba(242,244,252,.13);pointer-events:none}
+  .monogram{width:104px;height:104px;border-radius:28px;position:relative;z-index:1;
+    background:linear-gradient(140deg,var(--accent),#312e81);display:grid;place-items:center;
+    font-size:3rem;font-weight:800;color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 18px 34px -14px rgba(91,95,240,.8)}
+  .monogram::after{content:"";position:absolute;top:12px;right:12px;width:13px;height:13px;border-radius:50%;background:var(--amber)}
+  .id-name{font-size:1.55rem;font-weight:800;letter-spacing:-.015em;margin:1.4rem 0 0;position:relative;z-index:1}
+  .id-role{color:var(--muted-light);line-height:1.6;margin:.45rem 0 0;font-size:.95rem;position:relative;z-index:1}
+  .id-rows{margin-top:1.6rem;border-top:1px solid var(--line-light);position:relative;z-index:1}
+  .id-rows div{display:flex;justify-content:space-between;gap:1rem;padding:.72rem 0;border-bottom:1px solid var(--line-light);font-size:.88rem}
+  .id-rows dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted-light);padding-top:.15rem}
+  .id-rows dd{margin:0;font-weight:600;text-align:right}
+  .about-copy p{font-size:1.05rem;line-height:1.78;color:var(--muted-dark);margin:0 0 1.15rem}
+  .about-copy p strong{color:var(--text-dark)}
+  .about-copy p:first-child{font-size:1.22rem;line-height:1.65;color:var(--text-dark);font-weight:600;letter-spacing:-.01em}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-top:2rem}
+  .stat{background:var(--card);border:1px solid var(--line-dark);border-radius:var(--radius);padding:1.15rem 1.1rem}
+  .stat-num{font-size:2rem;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--ink)}
+  .stat-num em{font-style:normal;color:var(--accent)}
+  .stat-label{font-size:.8rem;line-height:1.45;color:var(--muted-dark);margin-top:.5rem;font-weight:600}
+
+  /* ---------- capabilities ---------- */
+  .cap-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.8rem}
+  .cap-card{background:var(--ink-2);border:1px solid var(--line-light);border-radius:var(--radius);padding:1.7rem}
+  .cap-icon{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;margin-bottom:1.15rem}
+  .cap-icon svg{width:23px;height:23px}
+  .cap-card:nth-child(1) .cap-icon{background:rgba(91,95,240,.18);color:var(--accent-2)}
+  .cap-card:nth-child(2) .cap-icon{background:rgba(20,184,166,.16);color:#2dd4bf}
+  .cap-card:nth-child(3) .cap-icon{background:rgba(245,158,11,.16);color:var(--amber)}
+  .cap-card h3{margin:0;font-size:1.18rem;font-weight:800;letter-spacing:-.01em}
+  .cap-card>p{color:var(--muted-light);font-size:.9rem;line-height:1.6;margin:.5rem 0 1.2rem}
+  .tag-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.45rem}
+  .tag-list li{font-size:.82rem;font-weight:600;padding:.45rem .75rem;border-radius:999px;
+    background:rgba(255,255,255,.06);border:1px solid var(--line-light);color:var(--text-light)}
+  .cap-row{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:1.1rem;margin-top:1.1rem;align-items:stretch}
+  .panel{background:var(--ink-2);border:1px solid var(--line-light);border-radius:var(--radius);padding:1.7rem}
+  .panel h3{margin:0;font-size:1.05rem;font-weight:800}
+  .panel .panel-sub{color:var(--muted-light);font-size:.86rem;line-height:1.55;margin:.45rem 0 0}
+  /* shadcn-style chart */
+  .chart{margin-top:1.5rem;position:relative}
+  .chart-bars{display:flex;align-items:flex-end;gap:clamp(.7rem,3vw,1.6rem);height:190px;
+    border-bottom:1px solid var(--line-light);padding:0 .4rem;position:relative}
+  .chart-grid{position:absolute;inset:0 0 0 0;pointer-events:none}
+  .chart-grid i{position:absolute;left:0;right:0;border-top:1px dashed rgba(242,244,252,.1)}
+  .bar-wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
+  .bar{width:min(52px,100%);border-radius:9px 9px 3px 3px;background:linear-gradient(180deg,var(--accent-2),var(--accent));
+    height:0;transition:filter .2s ease;cursor:pointer;border:0;padding:0;min-height:0}
+  .bar:hover,.bar:focus-visible{filter:brightness(1.25)}
+  .bar.peak{background:linear-gradient(180deg,#fbbf24,var(--amber))}
+  .bar-val{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--text-light);margin-bottom:.45rem}
+  .chart-labels{display:flex;gap:clamp(.7rem,3vw,1.6rem);padding:.65rem .4rem 0}
+  .chart-labels span{flex:1;text-align:center;font-family:var(--mono);font-size:.74rem;color:var(--muted-light)}
+  .chart-tip{position:absolute;z-index:5;pointer-events:none;background:#fff;color:var(--ink);
+    border-radius:12px;padding:.6rem .8rem;font-size:.8rem;font-weight:600;line-height:1.45;
+    box-shadow:0 16px 34px -12px rgba(0,0,0,.55);opacity:0;transform:translate(-50%,-8px);
+    transition:opacity .18s ease,transform .18s ease;white-space:nowrap}
+  .chart-tip.show{opacity:1;transform:translate(-50%,-14px)}
+  .chart-tip small{display:block;color:var(--muted-dark);font-weight:500}
+  .course-list{list-style:none;margin:1.3rem 0 0;padding:0}
+  .course-list li{display:flex;gap:.8rem;align-items:baseline;padding:.62rem 0;border-bottom:1px solid var(--line-light);
+    font-weight:600;font-size:.94rem}
+  .course-list li:last-child{border-bottom:0}
+  .course-list .no{font-family:var(--mono);font-size:.72rem;color:var(--amber);font-weight:600}
+  .course-list small{margin-left:auto;color:var(--muted-light);font-weight:500;font-size:.78rem;text-align:right}
+
+  /* ---------- timeline ---------- */
+  .timeline{margin-top:3rem;position:relative}
+  .timeline::before{content:"";position:absolute;left:calc(clamp(4.6rem,10vw,7.5rem) + 1.4rem);top:8px;bottom:8px;
+    width:2px;background:linear-gradient(180deg,var(--accent),var(--teal),var(--amber));opacity:.35;border-radius:2px}
+  .tl-item{display:grid;grid-template-columns:clamp(4.6rem,10vw,7.5rem) 1fr;gap:2.8rem;padding:1.5rem 0;position:relative}
+  .tl-year{font-family:var(--mono);font-weight:600;font-size:clamp(1.3rem,3vw,1.9rem);color:var(--accent);
+    letter-spacing:-.02em;text-align:right;line-height:1.1}
+  .tl-item::after{content:"";position:absolute;left:calc(clamp(4.6rem,10vw,7.5rem) + 1.4rem - 6px);top:2rem;
+    width:14px;height:14px;border-radius:50%;background:var(--paper);border:3.5px solid var(--accent);z-index:1}
+  .tl-item:nth-child(2)::after{border-color:var(--teal)}
+  .tl-item:nth-child(3)::after{border-color:var(--amber)}
+  .tl-item:nth-child(4)::after{border-color:var(--ink)}
+  .tl-body h3{margin:0;font-size:clamp(1.15rem,2.4vw,1.45rem);font-weight:800;letter-spacing:-.015em}
+  .tl-org{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.05em;color:var(--accent);margin:.45rem 0 0;text-transform:uppercase}
+  .tl-body p:last-child{color:var(--muted-dark);line-height:1.7;margin:.6rem 0 0;max-width:42rem}
+
+  /* ---------- experience & projects ---------- */
+  .exp-list{margin-top:2.8rem;border-top:1px solid var(--line-light)}
+  .exp-row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,4fr) minmax(0,3fr);gap:1.4rem;
+    padding:1.45rem .4rem;border-bottom:1px solid var(--line-light);align-items:baseline;transition:background .25s ease}
+  .exp-row:hover{background:rgba(255,255,255,.035)}
+  .exp-row h3{margin:0;font-size:1.12rem;font-weight:800;letter-spacing:-.01em}
+  .exp-org{color:var(--muted-light);line-height:1.55;font-size:.94rem}
+  .exp-when{font-family:var(--mono);font-size:.8rem;color:var(--amber);font-weight:600;text-align:right;letter-spacing:.04em}
+  .projects-head{display:flex;align-items:baseline;gap:1rem;margin-top:3.6rem;flex-wrap:wrap}
+  .projects-head h3{margin:0;font-size:clamp(1.5rem,3vw,2rem);font-weight:800;letter-spacing:-.02em}
+  .projects-head p{margin:0;color:var(--muted-light);font-size:.95rem}
+  .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.1rem;margin-top:1.6rem}
+  .project{background:var(--ink-2);border:1px solid var(--line-light);border-radius:24px;padding:1.8rem;
+    display:flex;flex-direction:column;position:relative;overflow:hidden;
+    transition:transform .3s ease,border-color .3s ease}
+  .project:hover{transform:translateY(-5px);border-color:rgba(139,143,247,.55)}
+  .project.featured{grid-column:1/-1;background:linear-gradient(130deg,#1b2450,var(--ink-2) 62%)}
+  .project-top{display:flex;align-items:center;gap:.8rem;margin-bottom:1.3rem}
+  .browser-dots{display:flex;gap:.38rem}
+  .browser-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.22)}
+  .browser-dots i:first-child{background:#f87171}.browser-dots i:nth-child(2){background:var(--amber)}.browser-dots i:nth-child(3){background:#34d399}
+  .project-domain{font-family:var(--mono);font-size:.76rem;color:var(--muted-light);letter-spacing:.03em;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .live-badge{margin-left:auto;flex:none;font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;
+    color:#34d399;border:1px solid rgba(52,211,153,.45);padding:.32rem .6rem;border-radius:999px;
+    display:inline-flex;align-items:center;gap:.4rem;text-transform:uppercase}
+  .live-badge::before{content:"";width:6px;height:6px;border-radius:50%;background:#34d399;animation:pulse 1.8s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+  .project h4{margin:0;font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:800;letter-spacing:-.02em}
+  .project p{color:var(--muted-light);line-height:1.7;margin:.7rem 0 0;font-size:.97rem;max-width:36rem}
+  .project-tags{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:1.25rem}
+  .project-tags li{list-style:none;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.05em;
+    padding:.38rem .65rem;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line-light);color:var(--muted-light)}
+  .project-tags{padding:0}
+  .project-link{margin-top:auto;padding-top:1.5rem}
+  .project-link a{display:inline-flex;align-items:center;gap:.55rem;font-weight:700;text-decoration:none;
+    color:#fff;min-height:44px;padding:.4rem 0}
+  .project-link a .arr{width:34px;height:34px;border-radius:50%;border:1px solid var(--line-light);
+    display:grid;place-items:center;transition:all .25s ease;font-size:.95rem}
+  .project-link a:hover .arr{background:var(--amber);color:var(--ink);border-color:var(--amber);transform:rotate(45deg)}
+
+  /* ---------- publications ---------- */
+  .pub-meta{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.6rem}
+  .pub-meta .chip{border-color:var(--line-dark);color:var(--muted-dark);background:#fff}
+  .pub-meta .chip b{color:var(--ink)}
+  .pub-list{margin-top:2.4rem;border-top:1px solid var(--line-dark)}
+  .pub-item{display:grid;grid-template-columns:4.2rem 1fr auto;gap:1.3rem;padding:1.35rem .4rem;
+    border-bottom:1px solid var(--line-dark);align-items:baseline;transition:background .25s ease}
+  .pub-item:hover{background:#fff}
+  .pub-year{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:.95rem}
+  .pub-item h3{margin:0;font-size:1.04rem;font-weight:700;line-height:1.5;letter-spacing:-.005em}
+  .pub-journal{color:var(--muted-dark);font-size:.88rem;margin:.35rem 0 0}
+  .pub-journal b{color:var(--text-dark)}
+  .pub-doi{font-family:var(--mono);font-size:.76rem;font-weight:600;color:var(--accent);text-decoration:none;
+    border:1px solid rgba(91,95,240,.4);border-radius:999px;padding:.55rem .9rem;min-height:40px;
+    display:inline-flex;align-items:center;white-space:nowrap;transition:all .2s ease}
+  .pub-doi:hover{background:var(--accent);color:#fff}
+  .pub-note{color:var(--muted-dark);line-height:1.7;margin-top:1.6rem;font-size:.95rem;max-width:46rem}
+  .pub-note b{color:var(--text-dark)}
+
+  /* ---------- services strip ---------- */
+  .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:2.8rem}
+  .service{border:1px solid var(--line-light);border-radius:var(--radius);padding:1.6rem;background:rgba(255,255,255,.03)}
+  .service .s-no{font-family:var(--mono);font-size:.74rem;font-weight:600;color:var(--amber);letter-spacing:.18em}
+  .service h3{margin:.8rem 0 0;font-size:1.1rem;font-weight:800}
+  .service p{color:var(--muted-light);line-height:1.65;font-size:.92rem;margin:.55rem 0 0}
+
+  /* ---------- contact ---------- */
+  .contact{background:radial-gradient(50rem 30rem at 85% 0%,rgba(91,95,240,.32),transparent 60%),
+    radial-gradient(40rem 26rem at 5% 100%,rgba(20,184,166,.18),transparent 60%),var(--ink);color:var(--text-light)}
+  .contact-title{font-size:clamp(2.6rem,7.5vw,5.4rem);line-height:1.02;letter-spacing:-.03em;font-weight:800;margin:.8rem 0 0}
+  .contact-title .accent{color:var(--amber)}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.1rem;margin-top:3rem}
+  .contact-card{background:rgba(255,255,255,.045);border:1px solid var(--line-light);border-radius:var(--radius);
+    padding:1.7rem;text-decoration:none;display:block;transition:transform .3s ease,border-color .3s ease,background .3s ease}
+  a.contact-card:hover{transform:translateY(-5px);border-color:rgba(245,158,11,.6);background:rgba(255,255,255,.07)}
+  .contact-card .c-label{font-family:var(--mono);font-size:.7rem;font-weight:600;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--muted-light);display:flex;align-items:center;gap:.6rem}
+  .contact-card .c-label svg{width:18px;height:18px;color:var(--amber)}
+  .contact-card .c-value{font-size:1.08rem;font-weight:800;margin-top:.9rem;word-break:break-word;line-height:1.4}
+  .contact-card .c-sub{color:var(--muted-light);font-size:.88rem;line-height:1.55;margin-top:.45rem}
+  .copy-row{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2rem;align-items:center}
+  .copy-btn{background:#fff;color:var(--ink);border:0;font-weight:700;font-size:.95rem;
+    padding:.9rem 1.6rem;border-radius:999px;min-height:50px;transition:background .2s ease,transform .2s ease}
+  .copy-btn:hover{background:var(--amber);transform:translateY(-2px)}
+  .copy-status{font-family:var(--mono);font-size:.8rem;color:#34d399;opacity:0;transition:opacity .3s ease}
+  .copy-status.show{opacity:1}
+  footer{border-top:1px solid var(--line-light);margin-top:4.5rem;padding-top:1.8rem;
+    display:flex;flex-wrap:wrap;gap:.8rem 2rem;justify-content:space-between;
+    color:var(--muted-light);font-size:.85rem;line-height:1.6}
+  footer .f-mono{font-family:var(--mono);font-size:.74rem;letter-spacing:.05em}
+
+  /* reveal initial state (JS animates; no-JS keeps visible via .js gate) */
+  .js .reveal{opacity:0;transform:translateY(34px)}
+  .js .reveal.shown{opacity:1;transform:none}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:1020px){
+    .cap-grid{grid-template-columns:1fr 1fr}
+    .cap-card:last-child{grid-column:1/-1}
+    .services,.contact-grid{grid-template-columns:1fr 1fr}
+    .contact-card:last-child{grid-column:1/-1}
+    .dots{display:none}
+  }
+  @media (max-width:820px){
+    .topnav a:not(.cta){display:none}
+    .about-grid{grid-template-columns:1fr}
+    .cap-row{grid-template-columns:1fr}
+    .project-grid{grid-template-columns:1fr}
+    .exp-row{grid-template-columns:1fr;gap:.35rem}
+    .exp-when{text-align:left}
+    .stats{grid-template-columns:1fr 1fr}
+  }
+  @media (max-width:560px){
+    .cap-grid,.services,.contact-grid{grid-template-columns:1fr}
+    .slide{padding-left:1.1rem;padding-right:1.1rem}
+    .hero{padding-top:6rem}
+    .pub-item{grid-template-columns:3.4rem 1fr}
+    .pub-doi{grid-column:2;justify-self:start}
+    .tl-item{gap:2rem}
+    .brand-name small{display:none}
+    .scroll-hint{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .marquee-track{animation:none}
+    .scroll-hint::after,.live-badge::before{animation:none}
+    .js .reveal{opacity:1;transform:none}
+    *{transition-duration:.01ms!important}
+  }
+</style>
+</head>
+<body>
+<div id="progress" aria-hidden="true"></div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#hero" data-scroll aria-label="Kembali ke awal">
+    <span class="brand-mark" aria-hidden="true">N</span>
+    <span class="brand-name">Nurhidayat<small>Portofolio</small></span>
+  </a>
+  <nav class="topnav" aria-label="Navigasi utama">
+    <a href="#about" data-scroll>Tentang</a>
+    <a href="#capabilities" data-scroll>Keahlian</a>
+    <a href="#education" data-scroll>Pendidikan</a>
+    <a href="#experience" data-scroll>Pengalaman</a>
+    <a href="#publications" data-scroll>Publikasi</a>
+    <a class="cta" href="#contact" data-scroll>Kontak</a>
+  </nav>
+</header>
+
+<nav class="dots" id="dots" aria-label="Navigasi slide"></nav>
+
+<main>
+  <!-- 01 HERO -->
+  <section class="slide hero" id="hero" data-slide="Pembuka" data-theme="dark">
+    <div id="vanta" aria-hidden="true"></div>
+    <div class="slide-inner">
+      <p class="hero-kicker reveal">Portofolio Digital &middot; Padang, Sumatera Barat</p>
+      <h1 class="hero-title reveal">Port<span class="outline">folio</span></h1>
+      <p class="hero-name reveal">Nurhidayat, <span class="deg">S.Kom., M.Kom.</span></p>
+      <p class="hero-role reveal">Dosen tetap <strong>Program Studi Informatika Universitas Metamedia</strong> dan Kepala Laboratorium Informatika. Mengajar, meneliti, dan membangun sistem — dari jaringan komputer dan cloud, sampai aplikasi web yang dipakai nyata.</p>
+      <div class="hero-actions reveal">
+        <a class="btn btn-primary" href="#about" data-scroll>Start Here <span class="arrow" aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-ghost" href="#experience" data-scroll>Lihat Proyek Live</a>
+      </div>
+      <div class="hero-meta reveal" aria-label="Ringkasan profil">
+        <span class="chip"><b>13</b> publikasi jurnal</span>
+        <span class="chip">SINTA ID <b>6838651</b></span>
+        <span class="chip">h-index <b>2</b></span>
+        <span class="chip">Ka. Lab Informatika sejak <b>2022</b></span>
+      </div>
+    </div>
+    <div class="scroll-hint" aria-hidden="true">Scroll</div>
+  </section>
+
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>Jaringan Komputer <i>&#10022;</i> Cloud Computing <i>&#10022;</i> Keamanan Internet <i>&#10022;</i> Internet of Things <i>&#10022;</i> Teknologi Big Data <i>&#10022;</i> Sistem Informasi Web <i>&#10022;</i> Pembelajaran Berbasis Proyek <i>&#10022;</i></span>
+    </div>
+  </div>
+  <!-- 02 ABOUT -->
+  <section class="slide light" id="about" data-slide="Tentang Saya" data-theme="light">
+    <div class="slide-inner">
+      <p class="slide-num reveal">02 &middot; About Me</p>
+      <h2 class="slide-title reveal">Mengajar, meneliti,<br />dan membangun sistem.</h2>
+      <div class="about-grid">
+        <aside class="id-card reveal" aria-label="Kartu identitas profesional">
+          <div class="monogram" aria-hidden="true">N</div>
+          <p class="id-name">Nurhidayat, S.Kom., M.Kom.</p>
+          <p class="id-role">Dosen Informatika — Jaringan Komputer, Keamanan Internet, Cloud Computing</p>
+          <dl class="id-rows">
+            <div><dt>Institusi</dt><dd>Universitas Metamedia, Padang</dd></div>
+            <div><dt>Jabatan</dt><dd>Kepala Laboratorium Informatika</dd></div>
+            <div><dt>Juga mengajar</dt><dd>Bisnis Digital, Politeknik Negeri Padang</dd></div>
+            <div><dt>Basis</dt><dd>Padang, Sumatera Barat</dd></div>
+            <div><dt>Bahasa</dt><dd>Indonesia &middot; Inggris tertulis profesional</dd></div>
+          </dl>
+        </aside>
+        <div class="about-copy">
+          <p class="reveal">Saya dosen tetap Program Studi Informatika Universitas Metamedia, Padang, dengan jabatan fungsional Asisten Ahli, sekaligus mengajar di Program Studi Bisnis Digital Politeknik Negeri Padang.</p>
+          <p class="reveal">Sejak <strong>November 2022</strong> saya memimpin <strong>Laboratorium Informatika Universitas Metamedia</strong> — mengelola laboratorium, peralatan, dan penggunaannya untuk perkuliahan dan praktikum. Keahlian utama saya di <strong>jaringan komputer, keamanan internet, dan cloud computing</strong>, dengan karya lanjutan di big data, Internet of Things, dan sistem informasi.</p>
+          <p class="reveal">Di luar ruang kuliah, saya membangun sistem yang benar-benar dipakai: aplikasi absensi dosen yang live di kampus, platform latihan CAT, sampai aplikasi payroll privat berbasis enkripsi homomorfik. Saya juga menulis <strong>13 publikasi jurnal</strong> dan menjadi reviewer jurnal ilmiah. Semua layanan mengajar, mentoring, dan pengembangan sistem dapat saya kerjakan secara remote dari Padang.</p>
+          <div class="stats reveal">
+            <div class="stat"><div class="stat-num"><span data-count="13">0</span></div><div class="stat-label">Publikasi jurnal terindeks SINTA</div></div>
+            <div class="stat"><div class="stat-num"><span data-count="8">0</span></div><div class="stat-label">Mata kuliah yang diampu</div></div>
+            <div class="stat"><div class="stat-num"><span data-count="5">0</span><em>+</em></div><div class="stat-label">Sistem &amp; website live yang dibangun</div></div>
+            <div class="stat"><div class="stat-num"><span data-count="2">0</span></div><div class="stat-label">h-index Google Scholar</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 CAPABILITIES -->
+  <section class="slide dark" id="capabilities" data-slide="Keahlian" data-theme="dark">
+    <div class="slide-inner">
+      <p class="slide-num reveal">03 &middot; My Capabilities</p>
+      <h2 class="slide-title reveal">Keahlian yang terbukti<br />di kelas dan di produksi.</h2>
+      <p class="slide-lead reveal">Setiap kemampuan di bawah punya bukti nyata — mata kuliah yang diampu, publikasi, atau sistem yang sedang live dan dipakai.</p>
+
+      <div class="cap-grid">
+        <article class="cap-card reveal">
+          <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <h3>Hard Skill</h3>
+          <p>Bidang teknis inti dari pengajaran, riset, dan proyek yang sudah berjalan.</p>
+          <ul class="tag-list">
+            <li>Pemrograman Web Full-Stack</li>
+            <li>Jaringan Komputer &amp; MikroTik</li>
+            <li>Load Balancing &amp; Redundansi Server</li>
+            <li>Cloud Computing &amp; Sistem Virtual</li>
+            <li>Keamanan Internet</li>
+            <li>Internet of Things</li>
+            <li>Teknologi Big Data</li>
+            <li>Sistem Informasi</li>
+            <li>Blockchain &amp; Enkripsi FHE</li>
+            <li>Data Mining</li>
+          </ul>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <h3>Soft Skill</h3>
+          <p>Cara saya bekerja dengan mahasiswa, tim, dan institusi.</p>
+          <ul class="tag-list">
+            <li>Mengajar Daring &amp; Luring</li>
+            <li>Mentoring Mahasiswa</li>
+            <li>Pembelajaran Berbasis Proyek (PBL)</li>
+            <li>Pengelolaan Laboratorium</li>
+            <li>Pengembangan RPS &amp; Modul</li>
+            <li>Penulisan &amp; Review Ilmiah</li>
+            <li>Komunikasi Tertulis Profesional</li>
+            <li>Konten Media Digital Akademik</li>
+            <li>Berpikir Analitis &amp; Kritis</li>
+          </ul>
+        </article>
+        <article class="cap-card reveal">
+          <div class="cap-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          <h3>Tools &amp; Platform</h3>
+          <p>Perangkat yang saya pakai sehari-hari untuk mengajar dan deploy.</p>
+          <ul class="tag-list">
+            <li>GitHub</li>
+            <li>Vercel</li>
+            <li>Linux Server</li>
+            <li>MikroTik RouterOS</li>
+            <li>ThingSpeak (Cloud IoT)</li>
+            <li>Motion.dev</li>
+            <li>Anime.js</li>
+            <li>Lenis</li>
+            <li>Vanta.js</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="cap-row">
+        <div class="panel reveal">
+          <h3>Publikasi pilihan per tahun</h3>
+          <p class="panel-sub">Delapan publikasi pilihan dari total 13 publikasi jurnal (SINTA ID 6838651), dikelompokkan menurut tahun terbit. Arahkan kursor atau fokus ke batang untuk detail.</p>
+          <div class="chart" id="pubChart">
+            <div class="chart-bars" id="chartBars">
+              <div class="chart-grid" aria-hidden="true"><i style="top:0"></i><i style="top:33%"></i><i style="top:66%"></i></div>
+            </div>
+            <div class="chart-labels" id="chartLabels" aria-hidden="true"></div>
+            <div class="chart-tip" id="chartTip" role="status"></div>
+          </div>
+        </div>
+        <div class="panel reveal">
+          <h3>Mata kuliah yang diampu</h3>
+          <p class="panel-sub">Delapan mata kuliah di dua institusi, dari fondasi sampai topik lanjutan.</p>
+          <ul class="course-list">
+            <li><span class="no">01</span>Jaringan Komputer</li>
+            <li><span class="no">02</span>Virtual System &amp; Cloud Computing</li>
+            <li><span class="no">03</span>Teknologi Big Data</li>
+            <li><span class="no">04</span>Internet of Things</li>
+            <li><span class="no">05</span>Teknologi Mobile<small>PBL &middot; Poltek Negeri Padang</small></li>
+            <li><span class="no">06</span>Arsitektur &amp; Organisasi Komputer</li>
+            <li><span class="no">07</span>Pengenalan Pemrograman</li>
+            <li><span class="no">08</span>Pengantar Teknologi Informasi</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 EDUCATION -->
+  <section class="slide light" id="education" data-slide="Pendidikan" data-theme="light">
+    <div class="slide-inner">
+      <p class="slide-num reveal">04 &middot; Education</p>
+      <h2 class="slide-title reveal">Pendidikan &amp;<br />tonggak akademik.</h2>
+      <div class="timeline">
+        <article class="tl-item reveal">
+          <div class="tl-year">2017</div>
+          <div class="tl-body">
+            <h3>Sarjana Komputer (S.Kom.)</h3>
+            <p class="tl-org">STMIK Indonesia Padang</p>
+            <p>Fondasi ilmu komputer — pemrograman, jaringan, dan sistem informasi — yang menjadi pijakan karier akademik dan pengembangan sistem.</p>
+          </div>
+        </article>
+        <article class="tl-item reveal">
+          <div class="tl-year">2020</div>
+          <div class="tl-body">
+            <h3>Magister Komputer (M.Kom.)</h3>
+            <p class="tl-org">Universitas Putra Indonesia YPTK Padang</p>
+            <p>Pendalaman riset dan keahlian komputasi, mengantar pada fokus jaringan komputer, keamanan internet, dan cloud computing.</p>
+          </div>
+        </article>
+        <article class="tl-item reveal">
+          <div class="tl-year">2022</div>
+          <div class="tl-body">
+            <h3>Kepala Laboratorium Informatika</h3>
+            <p class="tl-org">Universitas Metamedia, Padang &middot; sejak November 2022</p>
+            <p>Mengelola laboratorium, peralatan, dan penggunaannya untuk perkuliahan dan praktikum Program Studi Informatika.</p>
+          </div>
+        </article>
+        <article class="tl-item reveal">
+          <div class="tl-year">2023</div>
+          <div class="tl-body">
+            <h3>Dosen Tetap Informatika — Asisten Ahli</h3>
+            <p class="tl-org">Universitas Metamedia, Padang &middot; sejak Mei 2023</p>
+            <p>Mengajar, membimbing tugas dan proyek mahasiswa, meneliti dan mempublikasikan, serta pengabdian kepada masyarakat. Juga mengajar Bisnis Digital di Politeknik Negeri Padang.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 EXPERIENCE & PROJECTS -->
+  <section class="slide dark" id="experience" data-slide="Pengalaman & Proyek" data-theme="dark">
+    <div class="slide-inner">
+      <p class="slide-num reveal">05 &middot; Experience &amp; Projects</p>
+      <h2 class="slide-title reveal">Pengalaman &amp;<br />dokumentasi proyek.</h2>
+
+      <div class="exp-list">
+        <div class="exp-row reveal">
+          <h3>Kepala Laboratorium Informatika</h3>
+          <div class="exp-org">Universitas Metamedia, Padang — pengelolaan lab, peralatan, perkuliahan &amp; praktikum</div>
+          <div class="exp-when">Nov 2022 — sekarang</div>
+        </div>
+        <div class="exp-row reveal">
+          <h3>Dosen Tetap Informatika (Asisten Ahli)</h3>
+          <div class="exp-org">Universitas Metamedia, Padang — mengajar, membimbing, meneliti, pengabdian masyarakat</div>
+          <div class="exp-when">Mei 2023 — sekarang</div>
+        </div>
+        <div class="exp-row reveal">
+          <h3>Dosen Bisnis Digital</h3>
+          <div class="exp-org">Politeknik Negeri Padang — Teknologi Mobile berbasis proyek (PBL), membimbing kelompok membangun aplikasi mobile</div>
+          <div class="exp-when">Project-Based Learning</div>
+        </div>
+        <div class="exp-row reveal">
+          <h3>Reviewer Jurnal Ilmiah</h3>
+          <div class="exp-org">JAVAR — Journal of Applied Veterinary Science and Technology</div>
+          <div class="exp-when">Peer Review</div>
+        </div>
+      </div>
+
+      <div class="projects-head reveal">
+        <h3>Proyek yang live</h3>
+        <p>Semua bisa dibuka dan dicoba langsung — bukan sekadar tangkapan layar.</p>
+      </div>
+
+      <div class="project-grid">
+        <article class="project featured reveal">
+          <div class="project-top">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="project-domain">absensi.metamedia.ac.id</span>
+            <span class="live-badge">Live</span>
+          </div>
+          <h4>Absensi Dosen Universitas Metamedia</h4>
+          <p>Sistem absensi dosen dan karyawan berbasis web yang dipakai nyata di kampus sejak Desember 2026 — login dosen, admin, dan karyawan, koreksi absensi, sampai rekap kehadiran, lengkap dengan manual book.</p>
+          <ul class="project-tags"><li>Sistem Informasi</li><li>Web App</li><li>Dipakai di Kampus</li></ul>
+          <div class="project-link"><a href="https://absensi.metamedia.ac.id" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="project-domain">nurhidayat1234.github.io/cat-cpns</span>
+            <span class="live-badge">Live</span>
+          </div>
+          <h4>CAT CPNS</h4>
+          <p>Platform latihan Computer Assisted Test (CAT) untuk persiapan seleksi CPNS, dengan bank soal dan simulasi pengerjaan seperti tes sesungguhnya.</p>
+          <ul class="project-tags"><li>EdTech</li><li>Simulasi Tes</li><li>GitHub Pages</li></ul>
+          <div class="project-link"><a href="https://nurhidayat1234.github.io/cat-cpns/" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="project-domain">veil-ledger-pi.vercel.app</span>
+            <span class="live-badge">Live</span>
+          </div>
+          <h4>VeilLedger</h4>
+          <p>Aplikasi payroll privat berbasis enkripsi homomorfik (FHE) — data gaji tetap terenkripsi saat dihitung. Diajukan ke BNB Privacy Hackathon pada track Zama.</p>
+          <ul class="project-tags"><li>Blockchain</li><li>FHE / Zama</li><li>Privacy</li></ul>
+          <div class="project-link"><a href="https://veil-ledger-pi.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="project-domain">siaga-line.vercel.app</span>
+            <span class="live-badge">Live</span>
+          </div>
+          <h4>SiagaLine</h4>
+          <p>Hotline suara peringatan dini banjir berbasis AI — warga bisa mendapat informasi siaga lewat panggilan suara, dirancang untuk mitigasi bencana di Kota Padang.</p>
+          <ul class="project-tags"><li>Voice AI</li><li>Mitigasi Bencana</li><li>Twilio</li></ul>
+          <div class="project-link"><a href="https://siaga-line.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+        </article>
+
+        <article class="project reveal">
+          <div class="project-top">
+            <span class="browser-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="project-domain">magkna-coffee-space.vercel.app</span>
+            <span class="live-badge">Live</span>
+          </div>
+          <h4>Magkna Coffee &amp; Space</h4>
+          <p>Website profesional coffee shop dan working space di Padang — identitas visual mengikuti menu resmi, menu lengkap beserta harga, status buka real-time, dan reservasi via WhatsApp.</p>
+          <ul class="project-tags"><li>Website Bisnis</li><li>Animasi Web</li><li>Vercel</li></ul>
+          <div class="project-link"><a href="https://magkna-coffee-space.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 PUBLICATIONS -->
+  <section class="slide light" id="publications" data-slide="Publikasi" data-theme="light">
+    <div class="slide-inner">
+      <p class="slide-num reveal">06 &middot; Publications</p>
+      <h2 class="slide-title reveal">Publikasi pilihan.</h2>
+      <p class="slide-lead reveal">Delapan dari 13 publikasi jurnal — dari load balancing jaringan RT/RW Net sampai deteksi emosi teks media sosial dengan deep learning.</p>
+      <div class="pub-meta reveal">
+        <span class="chip">SINTA ID <b>6838651</b></span>
+        <span class="chip"><b>13</b> artikel jurnal</span>
+        <span class="chip">h-index <b>2</b> (Google Scholar)</span>
+        <span class="chip">Reviewer <b>JAVAR</b></span>
+      </div>
+
+      <div class="pub-list">
+        <article class="pub-item reveal">
+          <div class="pub-year">2026</div>
+          <div>
+            <h3>Implementation of Load Balancing on Wifi Corner for RT/RW Net Server Redundancy</h3>
+            <p class="pub-journal"><b>IJSET</b> (SINTA 3) — redundansi server dengan PCC MikroTik; throughput naik sekitar 2x, packet loss di bawah 2%.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.5281/zenodo.22683873" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2026</div>
+          <div>
+            <h3>Deteksi Emosi pada Teks Media Sosial Menggunakan Bidirectional LSTM dan GloVe Word Embedding</h3>
+            <p class="pub-journal"><b>Technologica</b> — deep learning untuk analisis emosi teks berbahasa Indonesia.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.55043/technologica.v5i2.630" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2026</div>
+          <div>
+            <h3>Rancang Bangun Website Travel Umroh Berbasis Web sebagai Media Informasi dan Digital Trust</h3>
+            <p class="pub-journal"><b>JIRSI</b> — website travel umroh sebagai media informasi dan kepercayaan digital.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.70340/jirsi.v5i2.456" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2025</div>
+          <div>
+            <h3>Aplikasi Absensi Berbasis QR Code dan Time-Based One-Time Password untuk Siswa SMA Adabiah Padang</h3>
+            <p class="pub-journal"><b>Explore: Jurnal Informatika &amp; Komputer</b> — absensi aman dengan QR Code dan TOTP.</p>
+          </div>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2025</div>
+          <div>
+            <h3>Rancang Bangun Sistem Informasi Peminjaman Kendaraan Dinas pada Balitbang Provinsi Sumatera Barat</h3>
+            <p class="pub-journal"><b>JNKTI</b> — sistem informasi peminjaman kendaraan dinas instansi pemerintah.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.32672/jnkti.v8i4.9508" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2024</div>
+          <div>
+            <h3>Analysis of Student Satisfaction Using the E-Assignment Application Using the WebQual 4.0 Method</h3>
+            <p class="pub-journal"><b>JDAICS</b> — kepuasan mahasiswa terhadap aplikasi e-assignment dengan metode WebQual 4.0.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.59407/jdaics.v1i3.1015" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2023</div>
+          <div>
+            <h3>Rule Based System Pemilihan Alternatif Merek Pembelian Notebook</h3>
+            <p class="pub-journal"><b>JITS</b> — sistem berbasis aturan untuk membantu pemilihan notebook.</p>
+          </div>
+          <a class="pub-doi" href="https://doi.org/10.35438/jits.v1i2.30" target="_blank" rel="noopener">DOI &#8599;</a>
+        </article>
+        <article class="pub-item reveal">
+          <div class="pub-year">2022</div>
+          <div>
+            <h3>Sistem Informasi Monitoring Data Peralatan dan Mesin pada Dinas Kehutanan Provinsi Sumatera Barat</h3>
+            <p class="pub-journal"><b>Komputa</b> — monitoring peralatan dan mesin untuk instansi kehutanan provinsi.</p>
+          </div>
+        </article>
+      </div>
+      <p class="pub-note reveal">Daftar lengkap 13 publikasi tercatat di <b>SINTA ID 6838651</b>. Di luar penulisan, saya juga berkontribusi sebagai <b>reviewer jurnal JAVAR</b> dan aktif dalam pengabdian masyarakat — pelatihan literasi digital serta edukasi mitigasi bencana berbasis teknologi.</p>
+    </div>
+  </section>
+
+  <!-- 07 CONTACT -->
+  <section class="slide contact" id="contact" data-slide="Kontak" data-theme="dark">
+    <div class="slide-inner">
+      <p class="slide-num reveal">07 &middot; Contact Me</p>
+      <h2 class="contact-title reveal">Mari terhubung,<br /><span class="accent">mari berkolaborasi.</span></h2>
+      <p class="slide-lead reveal">Terbuka untuk mengajar dan mentoring online, mentor proyek, pengembangan sistem informasi berbasis web, pelatihan, serta pendampingan penulisan ilmiah — semuanya dapat dikerjakan secara remote dari Padang, Sumatera Barat.</p>
+
+      <div class="services">
+        <article class="service reveal">
+          <div class="s-no">01</div>
+          <h3>Mengajar &amp; Mentoring Online</h3>
+          <p>Jaringan komputer, cloud computing, keamanan internet, big data, IoT, dan pemrograman dasar untuk bootcamp, kursus online, dan kelas kampus.</p>
+        </article>
+        <article class="service reveal">
+          <div class="s-no">02</div>
+          <h3>Pengembangan Sistem Web</h3>
+          <p>Absensi, logbook, monitoring, dan sistem administrasi untuk kampus, sekolah, dan instansi — dari perencanaan sampai live.</p>
+        </article>
+        <article class="service reveal">
+          <div class="s-no">03</div>
+          <h3>Pelatihan &amp; Penulisan Ilmiah</h3>
+          <p>Pelatihan literasi digital dan keamanan internet dasar, plus telaah naskah jurnal dan pendampingan penulisan artikel ilmiah.</p>
+        </article>
+      </div>
+
+      <div class="contact-grid">
+        <a class="contact-card reveal" href="https://www.linkedin.com/in/nurhidayat-m-kom-5591903bb" target="_blank" rel="noopener">
+          <div class="c-label"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45z"/></svg>LinkedIn</div>
+          <div class="c-value">Nurhidayat, M.Kom.</div>
+          <div class="c-sub">Profil profesional dan riwayat karier lengkap. Klik untuk terhubung.</div>
+        </a>
+        <a class="contact-card reveal" href="https://github.com/nurhidayat1234" target="_blank" rel="noopener">
+          <div class="c-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>GitHub</div>
+          <div class="c-value">@nurhidayat1234</div>
+          <div class="c-sub">Repositori proyek, termasuk CAT CPNS dan website yang live.</div>
+        </a>
+        <a class="contact-card reveal" href="mailto:nurhidayat@metamedia.ac.id">
+          <div class="c-label"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>Email Profesional</div>
+          <div class="c-value">nurhidayat@metamedia.ac.id</div>
+          <div class="c-sub">Untuk undangan mengajar, kolaborasi riset, dan pengembangan sistem.</div>
+        </a>
+      </div>
+
+      <div class="copy-row reveal">
+        <button class="copy-btn" id="copyEmail" type="button">Salin Alamat Email</button>
+        <span class="copy-status" id="copyStatus" role="status">Email tersalin — sampai jumpa di inbox.</span>
+      </div>
+
+      <footer>
+        <div>&copy; 2026 Nurhidayat, S.Kom., M.Kom. &middot; Universitas Metamedia, Padang</div>
+        <div class="f-mono">Motion.dev &middot; Anime.js &middot; Lenis &middot; Vanta.js</div>
+      </footer>
+    </div>
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/motion@11.11.13/dist/motion.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/vanta@0.5.24/dist/vanta.net.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var hasMotion = typeof window.Motion !== 'undefined';
+  var hasAnime = typeof window.anime !== 'undefined';
+
+  /* ---------- Lenis smooth scroll ---------- */
+  var lenis = null;
+  if (!reduced && typeof window.Lenis !== 'undefined') {
+    lenis = new window.Lenis({ duration: 1.15, smoothWheel: true, touchMultiplier: 1.4 });
+    var raf = function (time) { lenis.raf(time); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  function scrollToEl(el) {
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.4 });
+    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+  document.querySelectorAll('[data-scroll]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('href');
+      if (id && id.charAt(0) === '#') {
+        var target = document.querySelector(id);
+        if (target) { e.preventDefault(); scrollToEl(target); history.replaceState(null, '', id); }
+      }
+    });
+  });
+
+  /* ---------- topbar state ---------- */
+  var topbar = document.getElementById('topbar');
+  function onScrollPos(y) { topbar.classList.toggle('scrolled', y > 40); }
+  window.addEventListener('scroll', function () { onScrollPos(window.scrollY); }, { passive: true });
+  if (lenis) lenis.on('scroll', function (e) { onScrollPos(e.scroll); });
+
+  /* ---------- progress bar (Motion.dev scroll) ---------- */
+  var progress = document.getElementById('progress');
+  if (hasMotion && window.Motion.scroll && window.Motion.animate) {
+    try {
+      window.Motion.scroll(window.Motion.animate(progress, { scaleX: [0, 1] }, { ease: 'linear' }));
+    } catch (err) { /* fallback below still bound */ }
+  }
+  window.addEventListener('scroll', function () {
+    if (hasMotion) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = 'scaleX(' + (max > 0 ? window.scrollY / max : 0) + ')';
+  }, { passive: true });
+
+  /* ---------- reveal animations (Motion.dev inView, WAAPI fallback) ---------- */
+  function showEl(el, delay) {
+    if (el.classList.contains('shown')) return;
+    el.classList.add('shown');
+    if (reduced) { el.style.opacity = '1'; el.style.transform = 'none'; return; }
+    if (hasMotion && window.Motion.animate) {
+      window.Motion.animate(el,
+        { opacity: [0, 1], transform: ['translateY(34px)', 'translateY(0px)'] },
+        { duration: 0.85, delay: delay || 0, easing: [0.22, 1, 0.36, 1] });
+    } else if (el.animate) {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(34px)' }, { opacity: 1, transform: 'translateY(0)' }],
+        { duration: 800, delay: (delay || 0) * 1000, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'backwards' });
+    }
+    el.style.opacity = '1'; el.style.transform = 'none';
+  }
+  var heroReveals = document.querySelectorAll('.hero .reveal');
+  heroReveals.forEach(function (el, i) { setTimeout(function () { showEl(el, 0); }, reduced ? 0 : 120 + i * 130); });
+
+  var restReveals = Array.prototype.slice.call(document.querySelectorAll('.reveal:not(.hero .reveal)'));
+  if (hasMotion && window.Motion.inView && !reduced) {
+    restReveals.forEach(function (el) {
+      window.Motion.inView(el, function () { showEl(el, 0); }, { margin: '0px 0px -12% 0px' });
+    });
+    /* safety: never leave content hidden */
+    setTimeout(function () { restReveals.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) showEl(el, 0);
+    }); }, 2500);
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { showEl(en.target, 0); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    restReveals.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- counters (Anime.js) ---------- */
+  var counters = document.querySelectorAll('[data-count]');
+  var counterIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      counterIO.unobserve(en.target);
+      var end = parseInt(en.target.getAttribute('data-count'), 10);
+      if (reduced || !hasAnime) { en.target.textContent = end; return; }
+      var obj = { v: 0 };
+      window.anime({
+        targets: obj, v: end, round: 1, duration: 1400, easing: 'easeOutExpo',
+        update: function () { en.target.textContent = obj.v; }
+      });
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function (c) { counterIO.observe(c); });
+
+  /* ---------- marquee duplicate for seamless loop ---------- */
+  var track = document.getElementById('marqueeTrack');
+  if (track) track.innerHTML += track.innerHTML;
+
+  /* ---------- shadcn-style publication chart ---------- */
+  var data = [
+    { year: '2022', n: 1, note: 'Komputa — monitoring peralatan Dinas Kehutanan' },
+    { year: '2023', n: 1, note: 'JITS — rule based system pemilihan notebook' },
+    { year: '2024', n: 1, note: 'JDAICS — kepuasan e-assignment (WebQual 4.0)' },
+    { year: '2025', n: 2, note: 'Explore & JNKTI — absensi QR/TOTP, peminjaman kendaraan dinas' },
+    { year: '2026', n: 3, note: 'IJSET, Technologica & JIRSI — load balancing, deteksi emosi, travel umroh' }
+  ];
+  var barsBox = document.getElementById('chartBars');
+  var labelsBox = document.getElementById('chartLabels');
+  var tip = document.getElementById('chartTip');
+  var chartBox = document.getElementById('pubChart');
+  var maxN = 3, maxH = 148;
+  var barEls = [];
+  data.forEach(function (d) {
+    var wrap = document.createElement('div');
+    wrap.className = 'bar-wrap';
+    var val = document.createElement('div');
+    val.className = 'bar-val'; val.textContent = d.n;
+    var bar = document.createElement('button');
+    bar.type = 'button';
+    bar.className = 'bar' + (d.n === maxN ? ' peak' : '');
+    bar.setAttribute('aria-label', d.year + ': ' + d.n + ' publikasi pilihan. ' + d.note);
+    bar.dataset.h = Math.round(d.n / maxN * maxH);
+    wrap.appendChild(val); wrap.appendChild(bar);
+    barsBox.appendChild(wrap);
+    barEls.push(bar);
+    var lab = document.createElement('span');
+    lab.textContent = d.year;
+    labelsBox.appendChild(lab);
+
+    function showTip() {
+      var br = bar.getBoundingClientRect(), cr = chartBox.getBoundingClientRect();
+      tip.innerHTML = d.year + ' — ' + d.n + ' publikasi pilihan<small>' + d.note + '</small>';
+      tip.style.left = (br.left - cr.left + br.width / 2) + 'px';
+      tip.style.top = (br.top - cr.top) + 'px';
+      tip.classList.add('show');
+    }
+    function hideTip() { tip.classList.remove('show'); }
+    bar.addEventListener('mouseenter', showTip);
+    bar.addEventListener('mouseleave', hideTip);
+    bar.addEventListener('focus', showTip);
+    bar.addEventListener('blur', hideTip);
+    bar.addEventListener('click', showTip);
+  });
+  var chartDone = false;
+  var chartIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting || chartDone) return;
+      chartDone = true; chartIO.disconnect();
+      barEls.forEach(function (bar, i) {
+        var h = parseInt(bar.dataset.h, 10);
+        if (reduced || !hasAnime) { bar.style.height = h + 'px'; return; }
+        window.anime({
+          targets: bar, height: h, duration: 1100, delay: i * 110,
+          easing: 'easeOutElastic(1, .75)'
+        });
+      });
+    });
+  }, { threshold: 0.35 });
+  if (chartBox) chartIO.observe(chartBox);
+
+  /* ---------- slide dots ---------- */
+  var sections = Array.prototype.slice.call(document.querySelectorAll('[data-slide]'));
+  var dotsBox = document.getElementById('dots');
+  var dotBtns = sections.map(function (sec) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'Ke slide ' + sec.getAttribute('data-slide'));
+    b.innerHTML = '<span></span>';
+    b.addEventListener('click', function () { scrollToEl(sec); });
+    dotsBox.appendChild(b);
+    return b;
+  });
+  var dotIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var idx = sections.indexOf(en.target);
+      dotBtns.forEach(function (b, i) { b.classList.toggle('active', i === idx); });
+      dotsBox.classList.toggle('on-light', en.target.getAttribute('data-theme') === 'light');
+    });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  sections.forEach(function (s) { dotIO.observe(s); });
+
+  /* ---------- copy email ---------- */
+  var copyBtn = document.getElementById('copyEmail');
+  var copyStatus = document.getElementById('copyStatus');
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var email = 'nurhidayat@metamedia.ac.id';
+    function done() {
+      copyStatus.classList.add('show');
+      copyBtn.textContent = 'Tersalin';
+      setTimeout(function () {
+        copyStatus.classList.remove('show');
+        copyBtn.textContent = 'Salin Alamat Email';
+      }, 2600);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(email).then(done).catch(function () { fallback(); });
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = email; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (e) { /* clipboard unavailable */ }
+      document.body.removeChild(ta);
+    }
+  });
+
+  /* ---------- gentle monogram float (Anime.js spring feel) ---------- */
+  if (!reduced && hasAnime) {
+    window.anime({
+      targets: '.monogram', translateY: [0, -8], duration: 2400,
+      direction: 'alternate', loop: true, easing: 'easeInOutSine'
+    });
+  }
+
+  /* ---------- Vanta.js NET hero background ---------- */
+  if (!reduced && window.VANTA && window.VANTA.NET && window.THREE) {
+    try {
+      var small = window.innerWidth < 720;
+      window.VANTA.NET({
+        el: '#vanta',
+        mouseControls: !small, touchControls: false, gyroControls: false,
+        minHeight: 200, minWidth: 200,
+        scale: 1, scaleMobile: 1,
+        color: 0x5b5ff0, backgroundColor: 0x0a0f1e,
+        points: small ? 8 : 13, maxDistance: small ? 17 : 21, spacing: small ? 19 : 16,
+        showDots: true
+      });
+    } catch (err) { /* gradient fallback remains */ }
+  }
+})();
+</script>
+</body>
+</html>
