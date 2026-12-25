@@ -490,7 +490,7 @@
       linear-gradient(90deg,transparent calc(50% - 1px),var(--line-soft) 50%,transparent calc(50% + 1px)),
       linear-gradient(90deg,transparent calc(75% - 1px),var(--line-soft) 75%,transparent calc(75% + 1px))}
   .slide.light,.slide.dark{background-color:var(--bg);color:var(--fg)}
-  #about,#education{background-color:var(--bg-2)}
+  #about,#education,#process,#achievements{background-color:var(--bg-2)}
   .slide-num{font-family:var(--mono);font-weight:400;letter-spacing:.24em;color:var(--muted)}
   .light .slide-num,.dark .slide-num{color:var(--muted)}
   h2.slide-title{font-family:var(--mono);font-weight:300;letter-spacing:-.02em;line-height:1.12;
@@ -672,6 +672,38 @@
   footer{border-top-color:var(--line);color:var(--muted)}
   footer .f-mono{font-family:var(--mono)}
 
+
+  /* ===== JUNA structure: meta labels, hairline lists, giant footer ===== */
+  .hero-meta{display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:1.6rem;padding-top:1.3rem;
+    border-top:1px solid var(--line);width:100%}
+  .hero-meta div{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+  .hero-meta b{display:block;color:var(--fg);font-weight:400;font-size:.82rem;letter-spacing:.14em}
+  .subhead{font-family:var(--mono);font-weight:300;font-size:clamp(1.4rem,3vw,2rem);letter-spacing:-.02em;margin:3.4rem 0 0}
+  .subhead+p{color:var(--muted);line-height:1.65;margin:.6rem 0 0;max-width:42rem}
+  .hair-list{margin-top:2.6rem;border-top:1px solid var(--line)}
+  .hair-row{display:grid;grid-template-columns:5.5rem minmax(0,1.2fr) minmax(0,1.6fr) auto;gap:1.4rem;
+    padding:1.5rem .2rem;border-bottom:1px solid var(--line);align-items:baseline;transition:background .25s ease}
+  .hair-row:hover{background:rgba(244,242,236,.03)}
+  .hair-row .h-no{font-family:var(--mono);font-size:.78rem;letter-spacing:.16em;color:var(--muted);text-transform:uppercase}
+  .hair-row h3{margin:0;font-size:clamp(1.05rem,2.2vw,1.35rem);font-weight:500;letter-spacing:-.01em;line-height:1.35}
+  .hair-row p{margin:0;color:var(--muted);line-height:1.65;font-size:.94rem}
+  .hair-row .h-side{font-family:var(--mono);font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;color:var(--fg);text-align:right;white-space:nowrap}
+  .hair-row .h-side small{display:block;color:var(--muted);margin-top:.35rem;letter-spacing:.08em}
+  .project-meta{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:.55rem 0 0!important}
+  .giant-name{font-family:var(--mono);font-weight:300;letter-spacing:-.045em;line-height:.95;
+    font-size:clamp(3.2rem,11.5vw,10.5rem);margin:4.5rem 0 0;color:var(--fg);white-space:nowrap}
+  .giant-name span{color:var(--muted)}
+  .footer-meta{display:flex;flex-wrap:wrap;gap:.6rem 2.4rem;margin-top:1.4rem}
+  .footer-meta div{font-family:var(--mono);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);line-height:1.9}
+  .footer-meta b{display:block;color:var(--fg);font-weight:400;font-size:.82rem;letter-spacing:.14em}
+  .footer-meta a{color:var(--fg);text-decoration:none}
+  .footer-meta a:hover{text-decoration:underline}
+  @media (max-width:820px){
+    .hair-row{grid-template-columns:4.2rem 1fr;gap:.5rem 1rem}
+    .hair-row p{grid-column:2}
+    .hair-row .h-side{grid-column:2;text-align:left}
+    .giant-name{white-space:normal;word-break:break-word}
+  }
   @media (max-width:560px){
     .hero{padding-top:6.4rem}
     h1.hero-title{font-size:2.15rem}
@@ -689,10 +721,9 @@
     <span class="brand-name">Nurhidayat<small>Portofolio</small></span>
   </a>
   <nav class="topnav" aria-label="Navigasi utama">
+    <a href="#experience" data-scroll>Proyek</a>
+    <a href="#services" data-scroll>Layanan</a>
     <a href="#about" data-scroll>Tentang</a>
-    <a href="#capabilities" data-scroll>Keahlian</a>
-    <a href="#education" data-scroll>Pendidikan</a>
-    <a href="#experience" data-scroll>Pengalaman</a>
     <a href="#publications" data-scroll>Publikasi</a>
     <a class="cta" href="#contact" data-scroll>Kontak</a>
   </nav>
@@ -729,8 +760,8 @@
     </aside>
 
     <div class="slide-inner hero-inner">
-      <p class="hero-kicker reveal">Portofolio Digital &middot; Padang, Sumatera Barat</p>
-      <h1 class="hero-title reveal">Mengajar &amp; meneliti,<span class="line2">membangun sistem nyata.</span></h1>
+      <p class="hero-kicker reveal">Berbasis di Padang, Indonesia &middot; Dosen &amp; Programmer</p>
+      <h1 class="hero-title reveal">Halo, saya Nurhidayat.<span class="line2">Mengajar &amp; membangun sistem nyata.</span></h1>
       <p class="hero-sub reveal"><strong>Nurhidayat, S.Kom., M.Kom.</strong> — dosen tetap Program Studi Informatika <strong>Universitas Metamedia</strong> dan Kepala Laboratorium Informatika. Jaringan komputer, cloud computing, IoT, dan big data, sampai aplikasi web yang benar-benar dipakai.</p>
       <div class="hero-actions reveal">
         <a class="btn btn-primary" href="#about" data-scroll>Start Here <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -784,6 +815,12 @@
 
       <div class="hero-foot reveal">
         <p class="hero-trusted">Dosen tetap <b>Universitas Metamedia</b> &middot; juga mengajar Bisnis Digital di <b>Politeknik Negeri Padang</b></p>
+        <div class="hero-meta">
+          <div>Berbasis di<b>Padang, Indonesia</b></div>
+          <div>Peran<b>Dosen &amp; Programmer</b></div>
+          <div>Kepala Lab Informatika<b>Sejak 2022</b></div>
+          <div>Jabatan Fungsional<b>Asisten Ahli &middot; 2023</b></div>
+        </div>
         <div class="scroll-hint" aria-hidden="true">Scroll</div>
       </div>
     </div>
@@ -794,10 +831,10 @@
       <span>Jaringan Komputer <i>&#10022;</i> Cloud Computing <i>&#10022;</i> Keamanan Internet <i>&#10022;</i> Internet of Things <i>&#10022;</i> Teknologi Big Data <i>&#10022;</i> Sistem Informasi Web <i>&#10022;</i> Pembelajaran Berbasis Proyek <i>&#10022;</i></span>
     </div>
   </div>
-  <!-- 02 ABOUT -->
+  <!-- 01 ABOUT ME -->
   <section class="slide light" id="about" data-slide="Tentang Saya" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">02 &middot; About Me</p>
+      <p class="slide-num reveal">01 / About Me</p>
       <h2 class="slide-title reveal">Mengajar, meneliti,<br />dan membangun sistem.</h2>
       <div class="about-grid">
         <aside class="id-card reveal" aria-label="Kartu identitas profesional">
@@ -827,12 +864,36 @@
     </div>
   </section>
 
-  <!-- 03 CAPABILITIES -->
-  <section class="slide dark" id="capabilities" data-slide="Keahlian" data-theme="dark">
+  <!-- 02 WHAT I DO -->
+  <section class="slide dark" id="services" data-slide="Layanan" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">03 &middot; My Capabilities</p>
-      <h2 class="slide-title reveal">Keahlian yang terbukti<br />di kelas dan di produksi.</h2>
-      <p class="slide-lead reveal">Setiap kemampuan di bawah punya bukti nyata — mata kuliah yang diampu, publikasi, atau sistem yang sedang live dan dipakai.</p>
+      <p class="slide-num reveal">02 / What I Do</p>
+      <h2 class="slide-title reveal">Yang saya kerjakan.</h2>
+      <p class="slide-lead reveal">Tiga layanan utama, semuanya dapat dikerjakan secara remote dari Padang. Setiap kemampuan di bawah punya bukti nyata — mata kuliah yang diampu, publikasi, atau sistem yang sedang live dan dipakai.</p>
+
+      <div class="hair-list">
+        <article class="hair-row reveal">
+          <div class="h-no">01</div>
+          <h3>Mengajar &amp; Mentoring Online</h3>
+          <p>Jaringan komputer, cloud computing, keamanan internet, big data, IoT, dan pemrograman dasar untuk bootcamp, kursus online, dan kelas kampus — termasuk mentoring proyek mahasiswa.</p>
+          <div class="h-side">Remote<small>Hubungi untuk penawaran</small></div>
+        </article>
+        <article class="hair-row reveal">
+          <div class="h-no">02</div>
+          <h3>Pengembangan Sistem Web</h3>
+          <p>Absensi, logbook, monitoring, dan sistem administrasi untuk kampus, sekolah, dan instansi — dari perencanaan kebutuhan sampai live dan dipakai.</p>
+          <div class="h-side">Full-Stack<small>Hubungi untuk penawaran</small></div>
+        </article>
+        <article class="hair-row reveal">
+          <div class="h-no">03</div>
+          <h3>Pelatihan &amp; Penulisan Ilmiah</h3>
+          <p>Pelatihan literasi digital dan keamanan internet dasar, plus telaah naskah jurnal dan pendampingan penulisan artikel ilmiah.</p>
+          <div class="h-side">Workshop<small>Hubungi untuk penawaran</small></div>
+        </article>
+      </div>
+
+      <h3 class="subhead reveal">Keahlian &amp; mata kuliah</h3>
+      <p class="reveal">Rincian kemampuan teknis, cara bekerja, dan perangkat yang saya pakai sehari-hari.</p>
 
       <div class="cap-grid">
         <article class="cap-card reveal">
@@ -916,10 +977,10 @@
     </div>
   </section>
 
-  <!-- 04 EDUCATION -->
+  <!-- 03 EDUCATION -->
   <section class="slide light" id="education" data-slide="Pendidikan" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">04 &middot; Education</p>
+      <p class="slide-num reveal">03 / Education</p>
       <h2 class="slide-title reveal">Pendidikan &amp;<br />tonggak akademik.</h2>
       <div class="timeline">
         <article class="tl-item reveal">
@@ -958,11 +1019,14 @@
     </div>
   </section>
 
-  <!-- 05 EXPERIENCE & PROJECTS -->
-  <section class="slide dark" id="experience" data-slide="Pengalaman & Proyek" data-theme="dark">
+  <!-- 04 MORE SITES I BUILT -->
+  <section class="slide dark" id="experience" data-slide="Proyek" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">05 &middot; Experience &amp; Projects</p>
-      <h2 class="slide-title reveal">Pengalaman &amp;<br />dokumentasi proyek.</h2>
+      <p class="slide-num reveal">04 / More Sites I Built</p>
+      <h2 class="slide-title reveal">Situs &amp; sistem<br />yang saya bangun.</h2>
+      <p class="slide-lead reveal">Lima proyek yang live dan bisa dibuka langsung — didahului ringkasan pengalaman profesional saya.</p>
+
+      <h3 class="subhead reveal">Pengalaman</h3>
 
       <div class="exp-list">
         <div class="exp-row reveal">
@@ -989,7 +1053,7 @@
 
       <div class="projects-head reveal">
         <h3>Proyek yang live</h3>
-        <p>Semua bisa dibuka dan dicoba langsung — bukan sekadar tangkapan layar.</p>
+        <p>Nama, kategori, dan tahun — semua bisa dibuka dan dicoba langsung, bukan sekadar tangkapan layar.</p>
       </div>
 
       <div class="project-grid">
@@ -1000,6 +1064,7 @@
             <span class="live-badge">Live</span>
           </div>
           <h4>Absensi Dosen Universitas Metamedia</h4>
+          <p class="project-meta">Sistem Informasi Kampus &middot; 2026</p>
           <p>Sistem absensi dosen dan karyawan berbasis web yang dipakai nyata di kampus sejak Desember 2026 — login dosen, admin, dan karyawan, koreksi absensi, sampai rekap kehadiran, lengkap dengan manual book.</p>
           <ul class="project-tags"><li>Sistem Informasi</li><li>Web App</li><li>Dipakai di Kampus</li></ul>
           <div class="project-link"><a href="https://absensi.metamedia.ac.id" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
@@ -1012,6 +1077,7 @@
             <span class="live-badge">Live</span>
           </div>
           <h4>CAT CPNS</h4>
+          <p class="project-meta">Platform EdTech &middot; 2026</p>
           <p>Platform latihan Computer Assisted Test (CAT) untuk persiapan seleksi CPNS, dengan bank soal dan simulasi pengerjaan seperti tes sesungguhnya.</p>
           <ul class="project-tags"><li>EdTech</li><li>Simulasi Tes</li><li>GitHub Pages</li></ul>
           <div class="project-link"><a href="https://nurhidayat1234.github.io/cat-cpns/" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
@@ -1024,6 +1090,7 @@
             <span class="live-badge">Live</span>
           </div>
           <h4>VeilLedger</h4>
+          <p class="project-meta">Blockchain &amp; Privasi FHE &middot; 2026</p>
           <p>Aplikasi payroll privat berbasis enkripsi homomorfik (FHE) — data gaji tetap terenkripsi saat dihitung. Diajukan ke BNB Privacy Hackathon pada track Zama.</p>
           <ul class="project-tags"><li>Blockchain</li><li>FHE / Zama</li><li>Privacy</li></ul>
           <div class="project-link"><a href="https://veil-ledger-pi.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
@@ -1036,6 +1103,7 @@
             <span class="live-badge">Live</span>
           </div>
           <h4>SiagaLine</h4>
+          <p class="project-meta">Voice AI &amp; Mitigasi Bencana &middot; 2026</p>
           <p>Hotline suara peringatan dini banjir berbasis AI — warga bisa mendapat informasi siaga lewat panggilan suara, dirancang untuk mitigasi bencana di Kota Padang.</p>
           <ul class="project-tags"><li>Voice AI</li><li>Mitigasi Bencana</li><li>Twilio</li></ul>
           <div class="project-link"><a href="https://siaga-line.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
@@ -1048,6 +1116,7 @@
             <span class="live-badge">Live</span>
           </div>
           <h4>Magkna Coffee &amp; Space</h4>
+          <p class="project-meta">Website Bisnis &middot; 2026</p>
           <p>Website profesional coffee shop dan working space di Padang — identitas visual mengikuti menu resmi, menu lengkap beserta harga, status buka real-time, dan reservasi via WhatsApp.</p>
           <ul class="project-tags"><li>Website Bisnis</li><li>Animasi Web</li><li>Vercel</li></ul>
           <div class="project-link"><a href="https://magkna-coffee-space.vercel.app" target="_blank" rel="noopener">Buka Website <span class="arr" aria-hidden="true">&#8599;</span></a></div>
@@ -1056,10 +1125,27 @@
     </div>
   </section>
 
+  <!-- 05 HOW A PROJECT GOES -->
+  <section class="slide dark" id="process" data-slide="Cara Kerja" data-theme="dark">
+    <div class="slide-inner">
+      <p class="slide-num reveal">05 / How a Project Goes</p>
+      <h2 class="slide-title reveal">Cara sebuah proyek<br />berjalan.</h2>
+      <p class="slide-lead reveal">Dari kebutuhan pertama sampai sistem dipakai — enam tahap yang sama, baik untuk sistem kampus, website bisnis, maupun platform belajar.</p>
+      <div class="hair-list">
+        <article class="hair-row reveal"><div class="h-no">Tahap 01</div><h3>Konsultasi Kebutuhan</h3><p>Kita petakan masalah, pengguna, dan hasil yang diharapkan — apa yang benar-benar dibutuhkan, bukan sekadar daftar fitur.</p><div class="h-side">Mulai di sini</div></article>
+        <article class="hair-row reveal"><div class="h-no">Tahap 02</div><h3>Perancangan</h3><p>Alur sistem, struktur data, dan tampilan dirancang dulu supaya pengembangan berjalan terarah dan mudah dievaluasi.</p><div class="h-side">Blueprint</div></article>
+        <article class="hair-row reveal"><div class="h-no">Tahap 03</div><h3>Pengembangan</h3><p>Sistem dibangun bertahap dengan kabar berkala — Anda bisa melihat kemajuan, bukan menunggu hasil akhir dalam gelap.</p><div class="h-side">Build</div></article>
+        <article class="hair-row reveal"><div class="h-no">Tahap 04</div><h3>Pengujian</h3><p>Setiap alur penting diuji bersama pengguna sebenarnya sebelum sistem diserahkan untuk dipakai.</p><div class="h-side">Uji Coba</div></article>
+        <article class="hair-row reveal"><div class="h-no">Tahap 05</div><h3>Deploy</h3><p>Sistem dipasang di server, domain, dan hosting yang tepat, lengkap dengan panduan penggunaan bila diperlukan.</p><div class="h-side">Go Live</div></article>
+        <article class="hair-row reveal"><div class="h-no">Tahap 06</div><h3>Pendampingan</h3><p>Setelah live, saya mendampingi penyesuaian awal — perbaikan, penambahan kecil, dan pelatihan pengguna.</p><div class="h-side">Support</div></article>
+      </div>
+    </div>
+  </section>
+
   <!-- 06 PUBLICATIONS -->
   <section class="slide light" id="publications" data-slide="Publikasi" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">06 &middot; Publications</p>
+      <p class="slide-num reveal">06 / Publications</p>
       <h2 class="slide-title reveal">Publikasi pilihan.</h2>
       <p class="slide-lead reveal">Delapan dari 13 publikasi jurnal — dari load balancing jaringan RT/RW Net sampai deteksi emosi teks media sosial dengan deep learning.</p>
       <div class="pub-meta reveal">
@@ -1137,30 +1223,28 @@
     </div>
   </section>
 
-  <!-- 07 CONTACT -->
+  <!-- 07 ACHIEVEMENTS -->
+  <section class="slide dark" id="achievements" data-slide="Pencapaian" data-theme="dark">
+    <div class="slide-inner">
+      <p class="slide-num reveal">07 / Achievements</p>
+      <h2 class="slide-title reveal">Pencapaian &amp;<br />pengakuan.</h2>
+      <p class="slide-lead reveal">Bukan daftar penghargaan karangan — ini capaian nyata dari riset, jabatan, dan karya yang sudah berjalan.</p>
+      <div class="hair-list">
+        <article class="hair-row reveal"><div class="h-no">Riset</div><h3>13 Publikasi Jurnal</h3><p>Artikel jurnal terindeks SINTA (ID 6838651), dari load balancing jaringan sampai deteksi emosi teks dengan deep learning.</p><div class="h-side">SINTA<small>ID 6838651</small></div></article>
+        <article class="hair-row reveal"><div class="h-no">Riset</div><h3>h-index 2</h3><p>Indeks sitasi Google Scholar atas publikasi yang telah terbit.</p><div class="h-side">Google Scholar</div></article>
+        <article class="hair-row reveal"><div class="h-no">Peer Review</div><h3>Reviewer Jurnal JAVAR</h3><p>Menelaah naskah untuk Journal of Applied Veterinary Science and Technology.</p><div class="h-side">JAVAR</div></article>
+        <article class="hair-row reveal"><div class="h-no">2022</div><h3>Kepala Laboratorium Informatika</h3><p>Memimpin laboratorium Program Studi Informatika Universitas Metamedia sejak November 2022.</p><div class="h-side">Universitas Metamedia</div></article>
+        <article class="hair-row reveal"><div class="h-no">2026</div><h3>VeilLedger — BNB Privacy Hackathon</h3><p>Aplikasi payroll privat berbasis enkripsi homomorfik (FHE) yang diajukan pada track Zama.</p><div class="h-side">Track Zama<small>Diajukan 2026</small></div></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 CONTACT -->
   <section class="slide contact" id="contact" data-slide="Kontak" data-theme="dark">
     <div class="slide-inner">
-      <p class="slide-num reveal">07 &middot; Contact Me</p>
+      <p class="slide-num reveal">08 / Contact</p>
       <h2 class="contact-title reveal">Mari terhubung,<br /><span class="accent">mari berkolaborasi.</span></h2>
       <p class="slide-lead reveal">Terbuka untuk mengajar dan mentoring online, mentor proyek, pengembangan sistem informasi berbasis web, pelatihan, serta pendampingan penulisan ilmiah — semuanya dapat dikerjakan secara remote dari Padang, Sumatera Barat.</p>
-
-      <div class="services">
-        <article class="service reveal">
-          <div class="s-no">01</div>
-          <h3>Mengajar &amp; Mentoring Online</h3>
-          <p>Jaringan komputer, cloud computing, keamanan internet, big data, IoT, dan pemrograman dasar untuk bootcamp, kursus online, dan kelas kampus.</p>
-        </article>
-        <article class="service reveal">
-          <div class="s-no">02</div>
-          <h3>Pengembangan Sistem Web</h3>
-          <p>Absensi, logbook, monitoring, dan sistem administrasi untuk kampus, sekolah, dan instansi — dari perencanaan sampai live.</p>
-        </article>
-        <article class="service reveal">
-          <div class="s-no">03</div>
-          <h3>Pelatihan &amp; Penulisan Ilmiah</h3>
-          <p>Pelatihan literasi digital dan keamanan internet dasar, plus telaah naskah jurnal dan pendampingan penulisan artikel ilmiah.</p>
-        </article>
-      </div>
 
       <div class="contact-grid">
         <a class="contact-card reveal" href="https://www.linkedin.com/in/nurhidayat-m-kom-5591903bb" target="_blank" rel="noopener">
@@ -1183,6 +1267,14 @@
       <div class="copy-row reveal">
         <button class="copy-btn" id="copyEmail" type="button">Salin Alamat Email</button>
         <span class="copy-status" id="copyStatus" role="status">Email tersalin — sampai jumpa di inbox.</span>
+      </div>
+
+      <p class="giant-name reveal" aria-hidden="true">Nurhidayat<span>.</span></p>
+      <div class="footer-meta reveal">
+        <div>Berbasis di<b>Padang, Indonesia</b></div>
+        <div>Email<b><a href="mailto:nurhidayat@metamedia.ac.id">nurhidayat@metamedia.ac.id</a></b></div>
+        <div>LinkedIn<b><a href="https://www.linkedin.com/in/nurhidayat-m-kom-5591903bb" target="_blank" rel="noopener">Nurhidayat, M.Kom.</a></b></div>
+        <div>GitHub<b><a href="https://github.com/nurhidayat1234" target="_blank" rel="noopener">@nurhidayat1234</a></b></div>
       </div>
 
       <footer>
