@@ -766,9 +766,9 @@
 
   /* ---------- Orangnya yang bergerak: deformasi mesh WebGL ---------- */
   /* Pose lipat tangan di dada, tenang dan profesional: hanya senyum yang
-     melebar halus berkala (sudut mulut + pipi terangkat tipis), mata
-     berkedip natural, dan napas sangat halus. Kepala, badan, dan tangan
-     diam supaya wajah utuh dan tidak terdistorsi. */
+     melebar halus berkala (sudut mulut + pipi terangkat tipis) dan napas
+     sangat halus. Mata, kepala, badan, dan tangan diam supaya wajah utuh
+     dan tidak terdistorsi. */
   if (!reduced) {
     var PERSON_VERT = [
       'attribute vec2 aPos;',
@@ -840,27 +840,10 @@
       'varying vec2 vUv;',
       'uniform sampler2D uTex;',
       'uniform float uEdgeFade;',
-      'uniform float uBlink;',
-      /* kelopak mata: warna kulit pipi di bawah mata dipakai menutup mata
-         saat berkedip. Koordinat vUv tetap (sebelum deformasi), jadi posisi
-         mata selalu pas walau kepala bergerak. */
-      'vec3 eyelid(vec3 col, vec2 p, vec2 eye) {',
-      '  vec2 r = vec2(0.027, 0.0115);',
-      '  vec2 d = (p - eye) / r;',
-      '  vec3 skin = texture2D(uTex, vec2(p.x, 1.0 - (eye.y + 0.020))).rgb;',
-      '  float inEye = 1.0 - smoothstep(0.75, 1.05, length(d));',
-      '  float lidY = eye.y - r.y + uBlink * 2.15 * r.y;',
-      '  float cover = (1.0 - smoothstep(lidY - 0.0022, lidY + 0.0022, p.y)) * inEye * clamp(uBlink * 20.0, 0.0, 1.0);',
-      '  float lash = (1.0 - smoothstep(0.0, 0.0025, abs(p.y - lidY))) * inEye * uBlink;',
-      '  vec3 lid = mix(skin * 0.94, skin * 0.5, lash * 0.6);',
-      '  return mix(col, lid, cover);',
-      '}',
       'void main() {',
       '  vec4 tex = texture2D(uTex, vUv);',
       '  vec2 p = vec2(vUv.x, 1.0 - vUv.y);',
       '  vec3 col = tex.rgb;',
-      '  col = eyelid(col, p, vec2(0.368, 0.305));',
-      '  col = eyelid(col, p, vec2(0.480, 0.290));',
       '  float fx = smoothstep(0.0, 0.05, p.x) * (1.0 - smoothstep(0.95, 1.0, p.x));',
       '  float fy = smoothstep(0.0, 0.09, p.y) * (1.0 - smoothstep(0.90, 1.0, p.y));',
       '  float a = mix(1.0, fx * fy, uEdgeFade);',
@@ -944,7 +927,7 @@
       if (gl.getError() !== gl.NO_ERROR) return null;
 
       var uni = {};
-      ['uBreath', 'uSway', 'uTilt', 'uHeadDx', 'uHeadDy', 'uHandDx', 'uHandDy', 'uEdgeFade', 'uHeadPitch', 'uBlink', 'uTapL', 'uTapR', 'uSmile']
+      ['uBreath', 'uSway', 'uTilt', 'uHeadDx', 'uHeadDy', 'uHandDx', 'uHandDy', 'uEdgeFade', 'uHeadPitch', 'uTapL', 'uTapR', 'uSmile']
         .forEach(function (name) { uni[name] = gl.getUniformLocation(prog, name); });
 
       tiltEl.appendChild(canvas);
@@ -994,15 +977,12 @@
           state.lookX += (state.lookTX - state.lookX) * 0.07;
           state.lookY += (state.lookTY - state.lookY) * 0.07;
           var tt = t + state.phase, a = inst.amp;
-          /* Koreografi tenang: hanya senyum yang melebar halus berkala,
-             kedip natural, dan napas sangat halus. Kepala, badan, dan
-             tangan diam — tanpa anggukan, miring, goyang, atau ketukan. */
+          /* Koreografi tenang: hanya senyum yang melebar halus berkala
+             dan napas sangat halus. Mata, kepala, badan, dan tangan diam
+             — tanpa gerakan mata, anggukan, miring, goyang, atau ketukan. */
           var cyc = tt % 6.8;
           /* senyum melebar perlahan, ditahan sebentar, lalu kembali wajar */
           var smileEnv = smoothstepJs(0.9, 2.5, cyc) * (1 - smoothstepJs(4.1, 5.7, cyc));
-          /* kedipan natural berkala */
-          var bc = tt % 3.9, blink = 0;
-          if (bc < 0.25) blink = Math.pow(Math.sin(Math.PI * bc / 0.25), 1.2);
           var prm = {
             breath: Math.sin(tt * 1.142) * 0.20 * a,        /* napas ~5,5 dtk, sangat halus */
             sway: 0,
@@ -1010,7 +990,6 @@
             headDx: 0,
             headDy: 0,
             pitch: 0,
-            blink: blink,                                    /* kedip tetap penuh & natural */
             smile: smileEnv * (0.35 + 0.65 * a),
             handDx: 0,
             handDy: -0.0022 * Math.sin(tt * 1.142 - 0.65) * a, /* lengan mengikuti napas tipis */
@@ -1025,7 +1004,6 @@
           gl.uniform1f(uni.uHandDx, prm.handDx);
           gl.uniform1f(uni.uHandDy, prm.handDy);
           gl.uniform1f(uni.uHeadPitch, prm.pitch);
-          gl.uniform1f(uni.uBlink, prm.blink);
           gl.uniform1f(uni.uTapL, prm.tapL);
           gl.uniform1f(uni.uTapR, prm.tapR);
           gl.uniform1f(uni.uSmile, prm.smile);
